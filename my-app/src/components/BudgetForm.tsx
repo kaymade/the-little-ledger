@@ -9,6 +9,8 @@ import { categoryLabels } from "../data/purchaseLabels";
 import { getBudgetEndDate, getMonthlyStart } from "../utils/budgetPeriods";
 import { CategoryOptions } from "./CategoryOptions";
 import { RolloverSelect } from "./RolloverSelect";
+import { FormError } from "./FormError";
+import { useFormErrors } from "../utils/useFormErrors";
 import "./BudgetForm.css";
 
 type BudgetFormProps = {
@@ -53,7 +55,8 @@ export function BudgetForm({
   const [draftRolloverMode, setDraftRolloverMode] = useState<RolloverMode>(
     initialBudget?.rolloverMode ?? defaultRolloverMode,
   );
-  const [formError, setFormError] = useState("");
+  const { errors, errorId, clearError, clearErrors, showErrors, fieldProps } =
+    useFormErrors();
   const sameMonthlyStart =
     initialBudget?.duration === "month" &&
     draftDuration === "month" &&
@@ -96,19 +99,63 @@ export function BudgetForm({
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const form = event.currentTarget;
     const price = Number(draftAmount);
 
+    const amountInput = form.querySelector<HTMLInputElement>(
+      '[data-field="amount"]',
+    );
+
+    const nextErrors: Record<string, string> = {};
+
+    if (!categoryLabels.has(draftCategory)) {
+      nextErrors.category = "Select a category to continue.";
+    }
+
+    if (!Number.isFinite(price) || price < 0.01) {
+      nextErrors.amount = "Enter an amount greater than zero.";
+    } else if (amountInput?.validity.stepMismatch) {
+      nextErrors.amount = "Use no more than two decimal places.";
+    }
+
+    if (!draftStartDate) {
+      nextErrors.startDate = "Select a start date.";
+    }
+
+    if (!draftDuration) {
+      nextErrors.duration = "Select a budget duration.";
+    }
+
+    if (draftDuration === "custom") {
+      if (!draftCustomEndDate) {
+        nextErrors.endDate = "Select a closing date.";
+      } else if (draftStartDate && draftCustomEndDate < draftStartDate) {
+        nextErrors.endDate =
+          "Choose a closing date on or after the start date.";
+      } else if (maxCustomEndDate && draftCustomEndDate > maxCustomEndDate) {
+        nextErrors.endDate = `Choose a closing date on or before ${maxCustomEndDate}.`;
+      }
+    }
+
     if (
-      !categoryLabels.has(draftCategory) ||
-      !Number.isFinite(price) ||
-      price < 0.01 ||
-      !draftStartDate ||
+      draftStartDate &&
+      draftDuration &&
+      draftDuration !== "custom" &&
+      !canShowPreview
+    ) {
+      nextErrors.startDate = "Choose a valid start date for this budget.";
+    }
+
+    if (
+      Object.keys(nextErrors).length > 0 ||
       !draftDuration ||
       !canShowPreview
     ) {
-      setFormError("Enter a valid end date.");
+      showErrors(nextErrors, form);
       return;
     }
+
+    clearErrors();
 
     onSave({
       amount: price,
@@ -122,67 +169,117 @@ export function BudgetForm({
   }
 
   return (
-    <form className="budget-form" onSubmit={handleSubmit}>
+    <form className="budget-form" onSubmit={handleSubmit} noValidate>
       <label>
         Category
         <select
           value={draftCategory}
-          onChange={(event) => setDraftCategory(event.currentTarget.value)}
+          required
+          {...fieldProps("category")}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+
+            setDraftCategory(value);
+
+            if (value) clearError("category");
+          }}
         >
           <option value="">Select a category</option>
           <CategoryOptions />
         </select>
+        <FormError id={errorId("category")} message={errors.category} />
       </label>
+
       <label>
         Amount
         <input
           type="number"
           value={draftAmount}
-          onChange={(event) => setDraftAmount(event.currentTarget.value)}
           min="0.01"
           step="0.01"
+          required
+          {...fieldProps("amount")}
+          onChange={(event) => {
+            setDraftAmount(event.currentTarget.value);
+
+            if (event.currentTarget.validity.valid) {
+              clearError("amount");
+            }
+          }}
         />
+        <FormError id={errorId("amount")} message={errors.amount} />
       </label>
+
       <label>
-        Start Date
+        Start date
         <input
           type="date"
           value={draftStartDate}
-          onChange={(event) => setDraftStartDate(event.currentTarget.value)}
+          required
+          {...fieldProps("startDate")}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+
+            setDraftStartDate(value);
+
+            if (value) clearError("startDate");
+
+            clearError("endDate");
+          }}
         />
+        <FormError id={errorId("startDate")} message={errors.startDate} />
       </label>
+
       <label>
         Duration
         <select
           value={draftDuration}
+          required
+          {...fieldProps("duration")}
           onChange={(event) => {
             const value = event.currentTarget.value;
+
             const selectedOption = durationOptions.find(
               (entry) => entry.value === value,
             );
+
             setDraftDuration(selectedOption?.value ?? "");
+
+            if (selectedOption) clearError("duration");
+
+            clearError("endDate");
           }}
         >
           <option value="">Select a duration</option>
+
           {durationOptions.map((entry) => (
             <option key={entry.value} value={entry.value}>
               {entry.label}
             </option>
           ))}
         </select>
+        <FormError id={errorId("duration")} message={errors.duration} />
       </label>
+
       {draftDuration === "custom" && (
         <label>
-          Closing Date
+          Closing date
           <input
             type="date"
             min={draftStartDate || undefined}
             max={maxCustomEndDate || undefined}
             value={draftCustomEndDate}
-            onChange={(event) =>
-              setDraftCustomEndDate(event.currentTarget.value)
-            }
+            required
+            {...fieldProps("endDate")}
+            onChange={(event) => {
+              setDraftCustomEndDate(event.currentTarget.value);
+
+              if (event.currentTarget.validity.valid) {
+                clearError("endDate");
+              }
+            }}
           />
+          <FormError id={errorId("endDate")} message={errors.endDate} />
         </label>
       )}
       {canShowPreview && (
@@ -207,7 +304,6 @@ export function BudgetForm({
           onChange={setDraftRolloverMode}
         />
       </label>
-      {formError && <p role="alert">{formError}</p>}
       <button type="submit">SAVE</button>
       <button type="button" onClick={onCancel}>
         CANCEL

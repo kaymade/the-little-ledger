@@ -7,6 +7,8 @@ import "./CategoryDropdown.css";
 type CategoryDropdownProps = {
   selectedValue: string;
   onCategoryChange: (category: string) => void;
+  errorId?: string;
+  invalid?: boolean;
 };
 
 const categories = Array.from(categoryLabels);
@@ -14,6 +16,8 @@ const categories = Array.from(categoryLabels);
 export function CategoryDropdown({
   selectedValue,
   onCategoryChange,
+  errorId,
+  invalid = false,
 }: CategoryDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -139,6 +143,9 @@ export function CategoryDropdown({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-required="true"
+        data-field="category"
+        aria-invalid={invalid}
+        aria-describedby={invalid ? errorId : undefined}
         aria-controls={isOpen ? menuId : undefined}
         aria-activedescendant={isOpen ? `${menuId}-${activeIndex}` : undefined}
         onClick={handleToggle}

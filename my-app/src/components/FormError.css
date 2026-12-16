@@ -1,0 +1,46 @@
+/* inline validation */
+
+.form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--error);
+  font: 700 13px/1.5 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+
+/* error icon */
+
+.form-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+  font: 900 11px/1 var(--heading);
+}
+
+/* invalid fields */
+
+.purchase-dialog-form [aria-invalid="true"],
+.budget-form [aria-invalid="true"] {
+  box-shadow: 0 0 0 2px var(--error);
+}
+
+/* large purchase amount */
+
+#new-expense-dialog .purchase-amount-input:has(input[aria-invalid="true"]) {
+  border-bottom-color: var(--error);
+}
+
+#new-expense-dialog input[name="amount"][aria-invalid="true"] {
+  box-shadow: none;
+}

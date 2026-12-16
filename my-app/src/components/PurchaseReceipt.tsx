@@ -4,6 +4,8 @@ import type { Purchase } from "../data/samplePurchases";
 import { formatPurchaseDate } from "../utils/formatPurchaseDate";
 import { formatCurrency } from "../utils/formatCurrency";
 import { CategoryOptions } from "./CategoryOptions";
+import { FormError } from "./FormError";
+import { useFormErrors } from "../utils/useFormErrors";
 import "./PurchaseDialogs.css";
 
 type PurchaseReceiptProps = {
@@ -38,8 +40,57 @@ export function PurchaseReceipt({
   onDelete,
   fullDate,
 }: PurchaseReceiptProps) {
+  const { errors, errorId, clearError, clearErrors, showErrors, fieldProps } =
+    useFormErrors();
+
+  function handleValidatedSave(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const amount = Number(formData.get("purchase-amount"));
+    const date = formData.get("date");
+    const category = formData.get("categories");
+
+    const amountInput = form.querySelector<HTMLInputElement>(
+      '[name="purchase-amount"]',
+    );
+
+    const nextErrors: Record<string, string> = {};
+
+    if (!Number.isFinite(amount) || amount < 0.01) {
+      nextErrors.amount = "Enter an amount greater than zero.";
+    } else if (amountInput?.validity.stepMismatch) {
+      nextErrors.amount = "Use no more than two decimal places.";
+    }
+
+    if (!date) {
+      nextErrors.date = "Select a purchase date.";
+    }
+
+    if (!category) {
+      nextErrors.category = "Select a category to continue.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      showErrors(nextErrors, form);
+      return;
+    }
+
+    clearErrors();
+    onSave(event);
+  }
+
   return (
-    <dialog id="purchase-details-dialog" ref={dialogRef} onClose={onClose}>
+    <dialog
+      id="purchase-details-dialog"
+      ref={dialogRef}
+      onClose={() => {
+        clearErrors();
+        onClose();
+      }}
+    >
       <div className="purchase-dialog-header">
         <h2>Purchase Details</h2>
         <button
@@ -54,7 +105,8 @@ export function PurchaseReceipt({
       <hr className="purchase-dialog-divider" />
       <form
         method="post"
-        onSubmit={onSave}
+        onSubmit={handleValidatedSave}
+        noValidate
         className={
           edit
             ? "purchase-dialog-form purchase-dialog-form--edit"
@@ -73,8 +125,16 @@ export function PurchaseReceipt({
                   required
                   min="0.01"
                   step="0.01"
+                  {...fieldProps("amount")}
+                  onChange={(event) => {
+                    if (event.currentTarget.validity.valid) {
+                      clearError("amount");
+                    }
+                  }}
                 />
+                <FormError id={errorId("amount")} message={errors.amount} />
               </label>
+
               <label>
                 Purchase date
                 <input
@@ -82,8 +142,16 @@ export function PurchaseReceipt({
                   name="date"
                   defaultValue={selectedPurchase.date}
                   required
+                  {...fieldProps("date")}
+                  onChange={(event) => {
+                    if (event.currentTarget.validity.valid) {
+                      clearError("date");
+                    }
+                  }}
                 />
+                <FormError id={errorId("date")} message={errors.date} />
               </label>
+
               <label className="purchase-field-full">
                 Category
                 <select
@@ -91,10 +159,17 @@ export function PurchaseReceipt({
                   id="category-select-edit"
                   defaultValue={selectedPurchase.category}
                   required
+                  {...fieldProps("category")}
+                  onChange={(event) => {
+                    if (event.currentTarget.value) {
+                      clearError("category");
+                    }
+                  }}
                 >
                   <option value="">Select a category</option>
                   <CategoryOptions />
                 </select>
+                <FormError id={errorId("category")} message={errors.category} />
               </label>
               <label className="purchase-field-full">
                 Notes (optional)

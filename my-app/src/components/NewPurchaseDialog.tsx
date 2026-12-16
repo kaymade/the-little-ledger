@@ -2,6 +2,8 @@ import type { RefObject, SubmitEvent } from "react";
 import { subcategoryLabels } from "../data/purchaseLabels";
 import { CategoryDropdown } from "./CategoryDropdown";
 import { PipOpenBook } from "./PipOpenBook";
+import { FormError } from "./FormError";
+import { useFormErrors } from "../utils/useFormErrors";
 import "./PurchaseDialogs.css";
 
 type NewPurchaseDialogProps = {
@@ -27,8 +29,47 @@ export function NewPurchaseDialog({
 }: NewPurchaseDialogProps) {
   const subcategories = subcategoryLabels.get(selectedValue);
 
+  const { errors, errorId, clearError, clearErrors, showErrors, fieldProps } =
+    useFormErrors();
+
+  function handleValidatedSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const amount = Number(formData.get("amount"));
+    const date = formData.get("date");
+
+    const amountInput = form.querySelector<HTMLInputElement>('[name="amount"]');
+
+    const nextErrors: Record<string, string> = {};
+
+    if (!Number.isFinite(amount) || amount < 0.01) {
+      nextErrors.amount = "Enter an amount greater than zero.";
+    } else if (amountInput?.validity.stepMismatch) {
+      nextErrors.amount = "Use no more than two decimal places.";
+    }
+
+    if (!date) {
+      nextErrors.date = "Select a purchase date.";
+    }
+
+    if (!selectedValue) {
+      nextErrors.category = "Select a category to continue.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      showErrors(nextErrors, form);
+      return;
+    }
+
+    clearErrors();
+    onSubmit(event);
+  }
+
   return (
-    <dialog id="new-expense-dialog" ref={dialogRef}>
+    <dialog id="new-expense-dialog" ref={dialogRef} onClose={clearErrors}>
       <div className="purchase-dialog-header">
         <PipOpenBook />
         <h2>Log a New Expense</h2>
@@ -43,12 +84,18 @@ export function NewPurchaseDialog({
         </button>
       </div>
 
-      <form method="post" onSubmit={onSubmit} className="purchase-dialog-form">
+      <form
+        method="post"
+        onSubmit={handleValidatedSubmit}
+        className="purchase-dialog-form"
+        noValidate
+      >
         <div className="purchase-field-pair">
           <label>
             Amount of purchase
             <span className="purchase-amount-input">
               <span aria-hidden="true">$</span>
+
               <input
                 type="number"
                 name="amount"
@@ -56,13 +103,31 @@ export function NewPurchaseDialog({
                 step="0.01"
                 min="0.01"
                 required
+                {...fieldProps("amount")}
+                onChange={(event) => {
+                  if (event.currentTarget.validity.valid) {
+                    clearError("amount");
+                  }
+                }}
               />
             </span>
+            <FormError id={errorId("amount")} message={errors.amount} />
           </label>
 
           <label>
             Purchase date
-            <input type="date" name="date" required />
+            <input
+              type="date"
+              name="date"
+              required
+              {...fieldProps("date")}
+              onChange={(event) => {
+                if (event.currentTarget.validity.valid) {
+                  clearError("date");
+                }
+              }}
+            />
+            <FormError id={errorId("date")} message={errors.date} />
           </label>
         </div>
         <div className="purchase-category-field">
@@ -72,8 +137,15 @@ export function NewPurchaseDialog({
 
           <CategoryDropdown
             selectedValue={selectedValue}
-            onCategoryChange={onCategoryChange}
+            onCategoryChange={(category) => {
+              onCategoryChange(category);
+              clearError("category");
+            }}
+            invalid={Boolean(errors.category)}
+            errorId={errorId("category")}
           />
+
+          <FormError id={errorId("category")} message={errors.category} />
         </div>
 
         {subcategories && (

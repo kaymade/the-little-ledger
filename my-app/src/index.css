@@ -14,6 +14,7 @@
   --primary-text: var(--ivory);
   --selected: var(--tea);
   --focus: var(--blue);
+  --error: #a3392f;
   --field-bg: var(--ivory);
   --field-text: var(--ink);
   --field-border: var(--ink);
@@ -38,6 +39,7 @@
   --text-h: var(--ivory);
   --selected: var(--blue);
   --focus: var(--vanilla);
+  --error: #ffb4a8;
   --field-bg: var(--ink);
   --field-text: var(--ivory);
   --field-border: var(--tea);

@@ -121,21 +121,14 @@ export function PurchaseHistory({
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
     const form = e.currentTarget;
     const formData = new FormData(form);
     const formJson = Object.fromEntries(formData.entries());
 
-    if (!selectedValue) {
-      const categoryTrigger =
-        form.querySelector<HTMLButtonElement>("#category-select");
-
-      categoryTrigger?.focus();
-      window.alert("Select a category to continue.");
-      return;
-    }
-
     if (
       typeof formJson.categories !== "string" ||
+      !formJson.categories ||
       typeof formJson.date !== "string" ||
       typeof formJson.expenseNotes !== "string"
     ) {
