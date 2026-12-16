@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#3971B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Entertainment &amp; Subscriptions</title>
+  <path d="M9 13H55Q59 13 59 17V25C50 25 50 39 59 39V47Q59 51 55 51H9Q5 51 5 47V39C14 39 14 25 5 25V17Q5 13 9 13Z" fill="#F6E6A5" stroke="#3971B8" stroke-width="3"/>
+  <path d="M18 18V46M46 18V46" fill="none" stroke="#3971B8" stroke-width="2.5" stroke-dasharray="3 5"/>
+  <path d="M32 22 35 28 42 29 37 34 38 41 32 38 26 41 27 34 22 29 29 28Z" fill="#C8D69B" stroke="#3971B8" stroke-width="2.5"/>
+</svg>

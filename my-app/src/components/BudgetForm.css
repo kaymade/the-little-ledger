@@ -1,3 +1,16 @@
-.budget-rollover-field {
+.budget-form label {
   display: block;
+  font: var(--field-label-font);
+  letter-spacing: var(--field-label-spacing);
+  text-transform: uppercase;
+}
+
+.budget-form :is(input, select) {
+  margin-inline: 8px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.budget-form button {
+  text-transform: lowercase;
 }

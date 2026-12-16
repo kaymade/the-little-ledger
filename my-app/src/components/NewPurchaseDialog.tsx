@@ -1,6 +1,6 @@
 import type { RefObject, SubmitEvent } from "react";
 import { subcategoryLabels } from "../data/purchaseLabels";
-import { CategoryOptions } from "./CategoryOptions";
+import { CategoryDropdown } from "./CategoryDropdown";
 import { PipOpenBook } from "./PipOpenBook";
 import "./PurchaseDialogs.css";
 
@@ -46,7 +46,7 @@ export function NewPurchaseDialog({
       <form method="post" onSubmit={onSubmit} className="purchase-dialog-form">
         <div className="purchase-field-pair">
           <label>
-            Amount of Purchase:
+            Amount of purchase
             <span className="purchase-amount-input">
               <span aria-hidden="true">$</span>
               <input
@@ -61,29 +61,24 @@ export function NewPurchaseDialog({
           </label>
 
           <label>
-            Purchase Date:
+            Purchase date
             <input type="date" name="date" required />
           </label>
         </div>
-        <label>
-          Category:
-          <span className="purchase-category-control">
-            <select
-              name="categories"
-              id="category-select"
-              value={selectedValue}
-              onChange={(event) => onCategoryChange(event.target.value)}
-              required
-            >
-              <option value="">Please select a category.</option>
-              <CategoryOptions />
-            </select>
-          </span>
-        </label>
+        <div className="purchase-category-field">
+          <label id="category-label" htmlFor="category-select">
+            Category
+          </label>
+
+          <CategoryDropdown
+            selectedValue={selectedValue}
+            onCategoryChange={onCategoryChange}
+          />
+        </div>
 
         {subcategories && (
           <label id={`${selectedValue}-sub`}>
-            Subcategory:
+            Subcategory (optional)
             <span className="purchase-category-control">
               <select
                 name={`${selectedValue}-sub`}
@@ -91,7 +86,7 @@ export function NewPurchaseDialog({
                 value={selectedSubValue}
                 onChange={(event) => onSubcategoryChange(event.target.value)}
               >
-                <option value="">No subcategory currently selected.</option>
+                <option value="">Select a subcategory</option>
                 {Array.from(subcategories, ([value, label]) => (
                   <option key={value} value={value}>
                     {label}
@@ -103,7 +98,7 @@ export function NewPurchaseDialog({
         )}
 
         <label>
-          Notes:
+          Notes (optional)
           <textarea
             id={addExpenseTextAreaId}
             name="expenseNotes"

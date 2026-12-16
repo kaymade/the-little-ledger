@@ -65,7 +65,7 @@ export function PurchaseReceipt({
           (edit ? (
             <>
               <label>
-                Amount of Purchase:
+                Amount of purchase
                 <input
                   type="number"
                   name="purchase-amount"
@@ -76,7 +76,7 @@ export function PurchaseReceipt({
                 />
               </label>
               <label>
-                Purchase Date:
+                Purchase date
                 <input
                   type="date"
                   name="date"
@@ -85,21 +85,22 @@ export function PurchaseReceipt({
                 />
               </label>
               <label className="purchase-field-full">
-                Category:
+                Category
                 <select
                   name="categories"
                   id="category-select-edit"
                   defaultValue={selectedPurchase.category}
                   required
                 >
-                  <option value="">Please select a category.</option>
+                  <option value="">Select a category</option>
                   <CategoryOptions />
                 </select>
               </label>
               <label className="purchase-field-full">
-                Notes:
+                Notes (optional)
                 <textarea
                   name="notes"
+                  placeholder="Add a note"
                   defaultValue={selectedPurchase.notes}
                   rows={3}
                 />
@@ -108,20 +109,20 @@ export function PurchaseReceipt({
           ) : (
             <>
               <p className="receipt-amount">
-                <span className="receipt-amount-label">Purchase Amount:</span>
+                <span className="receipt-amount-label">Amount of purchase</span>
                 <span className="receipt-amount-value">
                   {formatCurrency(selectedPurchase.amount)}
                 </span>
               </p>
               <ReceiptDetailRow
-                label="Date:"
+                label="Purchase date"
                 value={formatPurchaseDate(selectedPurchase.date, fullDate)}
               />
               <ReceiptDetailRow
-                label="Category:"
+                label="Category"
                 value={getPurchaseLabel(selectedPurchase.category, "")}
               />
-              <ReceiptDetailRow label="Notes:" value={selectedPurchase.notes} />
+              <ReceiptDetailRow label="Notes" value={selectedPurchase.notes} />
             </>
           ))}
         <div className="purchase-dialog-actions">

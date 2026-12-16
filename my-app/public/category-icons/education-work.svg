@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#3971B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Education &amp; Work</title>
+  <path d="M14 28V44C14 57 48 57 48 44V28Z" fill="#F6E6A5" stroke="#3971B8" stroke-width="3"/>
+  <path d="M4 24 29 10Q31 9 33 10L59 24 33 36Q31 37 29 36Z" fill="#FBFCEE" stroke="#3971B8" stroke-width="3"/>
+  <path d="M56 26V37" fill="none" stroke="#3971B8" stroke-width="3"/>
+  <path d="M56 39 52 52H60Z" fill="#C8D69B" stroke="#3971B8" stroke-width="3"/>
+  <circle cx="56" cy="38" r="3.5" fill="#F6E6A5" stroke="#3971B8"/>
+</svg>

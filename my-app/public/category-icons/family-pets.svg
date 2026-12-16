@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#3971B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Family &amp; Pets</title>
+  <ellipse cx="12" cy="27" rx="6.4" ry="8" transform="rotate(-26 12 27)" fill="#F6E6A5"/>
+  <ellipse cx="25" cy="16" rx="6.4" ry="8.5" transform="rotate(-9 25 16)" fill="#F6E6A5"/>
+  <ellipse cx="40" cy="16" rx="6.4" ry="8.5" transform="rotate(9 40 16)" fill="#F6E6A5"/>
+  <ellipse cx="53" cy="27" rx="6.4" ry="8" transform="rotate(26 53 27)" fill="#F6E6A5"/>
+  <path d="M32 28C26 28 23 34 17 40C8 50 15 60 25 56Q32 53 39 56C49 60 56 50 47 40C41 34 38 28 32 28Z" fill="#F6E6A5" stroke="#3971B8" stroke-width="3"/>
+</svg>

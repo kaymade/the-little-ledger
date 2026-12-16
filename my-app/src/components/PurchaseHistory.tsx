@@ -125,6 +125,15 @@ export function PurchaseHistory({
     const formData = new FormData(form);
     const formJson = Object.fromEntries(formData.entries());
 
+    if (!selectedValue) {
+      const categoryTrigger =
+        form.querySelector<HTMLButtonElement>("#category-select");
+
+      categoryTrigger?.focus();
+      window.alert("Select a category to continue.");
+      return;
+    }
+
     if (
       typeof formJson.categories !== "string" ||
       typeof formJson.date !== "string" ||

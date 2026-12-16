@@ -19,11 +19,11 @@ type BudgetFormProps = {
 };
 
 const durationOptions: { value: BudgetDuration; label: string }[] = [
-  { value: "week", label: "One Week" },
-  { value: "two-weeks", label: "Two Weeks" },
-  { value: "three-weeks", label: "Three Weeks" },
-  { value: "month", label: "One Calendar Month" },
-  { value: "custom", label: "Custom Date Range" },
+  { value: "week", label: "One week" },
+  { value: "two-weeks", label: "Two weeks" },
+  { value: "three-weeks", label: "Three weeks" },
+  { value: "month", label: "One calendar month" },
+  { value: "custom", label: "Custom date range" },
 ];
 
 export function BudgetForm({
@@ -122,19 +122,19 @@ export function BudgetForm({
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="budget-form" onSubmit={handleSubmit}>
       <label>
-        Category:
+        Category
         <select
           value={draftCategory}
           onChange={(event) => setDraftCategory(event.currentTarget.value)}
         >
-          <option value="">Select a Category</option>
+          <option value="">Select a category</option>
           <CategoryOptions />
         </select>
       </label>
       <label>
-        Amount:
+        Amount
         <input
           type="number"
           value={draftAmount}
@@ -144,7 +144,7 @@ export function BudgetForm({
         />
       </label>
       <label>
-        Start Date:
+        Start Date
         <input
           type="date"
           value={draftStartDate}
@@ -152,7 +152,7 @@ export function BudgetForm({
         />
       </label>
       <label>
-        Duration:
+        Duration
         <select
           value={draftDuration}
           onChange={(event) => {
@@ -163,7 +163,7 @@ export function BudgetForm({
             setDraftDuration(selectedOption?.value ?? "");
           }}
         >
-          <option value="">Select a Duration</option>
+          <option value="">Select a duration</option>
           {durationOptions.map((entry) => (
             <option key={entry.value} value={entry.value}>
               {entry.label}

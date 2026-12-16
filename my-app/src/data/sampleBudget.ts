@@ -15,10 +15,10 @@ export type RolloverMode = "off" | "unspent" | "unspent-and-overspending";
 
 export const rolloverOptions: { value: RolloverMode; label: string }[] = [
   { value: "off", label: "Off" },
-  { value: "unspent", label: "Carry over unspent money." },
+  { value: "unspent", label: "Carry over unspent money" },
   {
     value: "unspent-and-overspending",
-    label: "Carry over unspent and overspent money.",
+    label: "Carry over unspent and overspent money",
   },
 ];
 

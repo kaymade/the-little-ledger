@@ -95,7 +95,7 @@ export function Settings({
           </label>
         </fieldset>
         <label className="rollover-settings">
-          Budget Balance Rollover Options
+          <span>Default budget rollover</span>
           <RolloverSelect
             value={defaultRolloverMode}
             onChange={setDefaultRolloverMode}

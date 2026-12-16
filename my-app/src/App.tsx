@@ -205,7 +205,7 @@ function App() {
             />
             <p className="budget-balance">
               {budgetSummary.budgetBalance < 0
-                ? `Your current balance is ${formatCurrency(budgetSummary.budgetBalance)}. This means you have exceeded your monthly spending allotment.`
+                ? `You are ${formatCurrency(-budgetSummary.budgetBalance)} over budget.`
                 : `You have ${formatCurrency(budgetSummary.budgetBalance)} remaining in your budget.`}
             </p>
           </div>

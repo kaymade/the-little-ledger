@@ -1,4 +1,6 @@
 :root {
+  --field-label-font: 600 12px/1.4 var(--sans);
+  --field-label-spacing: 0.1em;
   --tea: #c8d69b;
   --vanilla: #f6e6a5;
   --blue: #3971b8;

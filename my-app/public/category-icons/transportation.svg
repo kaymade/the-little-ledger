@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#3971B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Transportation</title>
+  <rect x="9" y="42" width="10" height="13" rx="3" fill="#C8D69B" stroke="#3971B8"/>
+  <rect x="45" y="42" width="10" height="13" rx="3" fill="#C8D69B" stroke="#3971B8"/>
+  <path d="M10 29 14 17Q16 10 23 10H41Q48 10 50 17L54 29Z" fill="#FBFCEE" stroke="#3971B8" stroke-width="3"/>
+  <path d="M17 27 20 18Q21 16 24 16H40Q43 16 44 18L47 27" fill="none" stroke="#C8D69B" stroke-width="3"/>
+  <rect x="5" y="26" width="54" height="22" rx="6" fill="#FBFCEE" stroke="#3971B8"/>
+  <circle cx="16" cy="37" r="4.5" fill="#F6E6A5" stroke="#3971B8"/>
+  <circle cx="48" cy="37" r="4.5" fill="#F6E6A5" stroke="#3971B8"/>
+  <path d="M27 35H37M27 41H37" fill="none" stroke="#3971B8" stroke-width="3"/>
+</svg>
