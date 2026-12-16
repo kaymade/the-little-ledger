@@ -1,0 +1,21 @@
+.ledger-button {
+  min-height: 52px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 900 16px/1.2 var(--heading);
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.ledger-button--primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.ledger-button--secondary {
+  background: var(--vanilla);
+  color: var(--ink);
+}

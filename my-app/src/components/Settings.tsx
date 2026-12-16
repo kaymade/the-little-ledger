@@ -1,4 +1,6 @@
-import { rolloverOptions, type RolloverMode } from "../data/sampleBudget";
+import type { RolloverMode } from "../data/sampleBudget";
+import { RolloverSelect } from "./RolloverSelect";
+import "./Settings.css";
 
 type SettingsProps = {
   fullDate: boolean;
@@ -23,7 +25,11 @@ export function Settings({
     <main className="ledger-settings" aria-labelledby="settings-title">
       <div className="settings-header">
         <h2 id="settings-title">Settings</h2>
-        <button type="button" onClick={onBack} className="settings-nav-button">
+        <button
+          type="button"
+          onClick={onBack}
+          className="ledger-button ledger-button--secondary settings-nav-button"
+        >
           Back
         </button>
       </div>
@@ -35,7 +41,7 @@ export function Settings({
       >
         <button
           type="button"
-          className="settings-tab"
+          className="ledger-button settings-tab"
           role="tab"
           id="settings-appearance-tab"
           aria-selected={true}
@@ -90,23 +96,10 @@ export function Settings({
         </fieldset>
         <label className="rollover-settings">
           Budget Balance Rollover Options
-          <select
+          <RolloverSelect
             value={defaultRolloverMode}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              const option = rolloverOptions.find(
-                (entry) => entry.value === value,
-              );
-
-              if (option) setDefaultRolloverMode(option.value);
-            }}
-          >
-            {rolloverOptions.map((entry) => (
-              <option key={entry.value} value={entry.value}>
-                {entry.label}
-              </option>
-            ))}
-          </select>
+            onChange={setDefaultRolloverMode}
+          />
         </label>
       </section>
     </main>

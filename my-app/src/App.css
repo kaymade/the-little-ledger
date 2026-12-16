@@ -1,510 +1,280 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Poppins:wght@900&display=swap");
+
+:root {
+  --pip-logo: url("/pip.svg");
+  --receipt-sticker: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2052%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%23C8D69B%22%20stroke%3D%22%23343B1B%22%20stroke-width%3D%221.5%22%2F%3E%3Csvg%20x%3D%2214%22%20y%3D%2214%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23343B1B%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20d%3D%22M5%203%208%205l4-2%204%202%203-2v18l-3-2-4%202-4-2-3%202Z%22%20%2F%3E%3Cpath%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20d%3D%22M9%208h6M9%2012h6M9%2016h6%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%3C%2Fsvg%3E");
+  --purchase-chevron: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m9%205%207%207-7%207%22%20fill%3D%22none%22%20stroke%3D%22%23343B1B%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --paper-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cdefs%3E%3Cfilter%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20id%3D%22printed-grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%0A%20%20%20%20%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.88%22%20numOctaves%3D%223%22%20seed%3D%2214%22%20stitchTiles%3D%22stitch%22%20result%3D%22noise%22%20%2F%3E%0A%20%20%20%20%3CfeColorMatrix%20in%3D%22noise%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.2039216%200%200%200%200%20.2313725%200%200%200%200%20.1058824%20.333333%20.333333%20.333333%200%200%22%20%2F%3E%0A%20%20%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23343B1B%22%20filter%3D%22url%28%23printed-grain%29%22%2F%3E%3C%2Fsvg%3E");
+}
 
 #center {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px clamp(16px, 5vw, 42px);
-  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 100px;
+  padding: 16px clamp(20px, 5vw, 64px);
+  box-sizing: border-box;
   background: var(--surface);
 }
 
+#center > div {
+  min-width: 0;
+}
+
 #center h1 {
-  margin: 0;
-  font:
-    400 26px/1.1 "Instrument Serif",
-    Georgia,
-    serif;
-  letter-spacing: normal;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  margin: 0;
+  font: 900 40px/1 var(--heading);
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
 }
 
 #center h1::before {
   content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  align-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 1px var(--accent-outline);
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: transparent var(--pip-logo) center/contain no-repeat;
 }
 
 .settings-nav-button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--dialog-field-border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font:
-    600 14px/1.3 "DM Sans",
-    var(--sans);
-  cursor: pointer;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 20px;
 }
 
 .settings-nav-button:hover {
-  background: var(--selected);
-}
-
-.settings-nav-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  background: var(--tea);
 }
 
 .settings-open-button {
+  flex-shrink: 0;
   margin-inline-start: auto;
 }
 
-.ledger-settings {
-  box-sizing: border-box;
-  max-width: 900px;
+#active-budget {
+  max-width: 1152px;
   margin-inline: auto;
-  padding: 30px clamp(16px, 5vw, 52px) 44px;
+  padding: 40px clamp(20px, 4vw, 48px) 48px;
+  box-sizing: border-box;
 }
 
-.settings-header {
+.budget-section-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.settings-header h2 {
-  margin: 0;
-  font:
-    400 clap(34px, 5.5vw, 56px) / 1 "Instrument Serif",
-    Georgia,
-    serif;
-}
-
-.settings-tabs {
-  border-bottom: 1px solid var(--border);
-}
-
-.settings-tab {
-  padding: 10px 14px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font:
-    600 14px/1.3 "DM Sans",
-    var(--sans);
-}
-
-.settings-tab[aria-selected="true"] {
-  border-bottom: 2px solid var(--text);
-}
-
-.settings-panel {
-  display: grid;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 20px;
-  padding-block: 20px;
+  margin-bottom: 24px;
 }
 
-.settings-field {
-  display: grid;
-  gap: 6px;
-  max-width: 240px;
-  font:
-    600 14px/1.4 "DM Sans",
-    var(--sans);
+.budget-section-header h2 {
+  margin: 0;
+  font-size: 30px;
+  text-transform: lowercase;
 }
 
-.settings-field select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--dialog-field-border);
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--text);
-  font:
-    400 16px/1.4 "DM Sans",
-    var(--sans);
-  appearance: none;
-  padding-inline-end: 36px;
+.budget-summary {
+  max-width: 1152px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: 32px clamp(20px, 4vw, 48px) 36px;
+  background: var(--tea);
+  color: var(--ink);
+  border-radius: 0 0 36px 36px;
 }
 
-.settings-select {
-  position: relative;
+.budget-summary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-.settings-select::after {
+.budget-range {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.budget-summary h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+
+.budget-amount {
+  font: 900 56px/1 var(--heading);
+  letter-spacing: -0.02em;
+  margin-block: 24px 12px;
+  overflow-wrap: anywhere;
+}
+
+.budget-balance {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--ivory);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.budget-summary .ledger-button:is(:hover, :focus-visible) {
+  outline-color: var(--ink);
+}
+
+.ledger-button--primary:hover,
+.budget-summary .ledger-button--secondary:hover,
+.budget-card:hover {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.ledger-button:focus-visible,
+.budget-card-open:focus-visible,
+.settings-field select:focus-visible,
+.settings-radio-option input:focus-visible,
+.purchase-row:focus-visible,
+.purchase-dialog-close:focus-visible,
+.purchase-dialog-form :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.settings-radio-option input:focus-visible {
+  outline-color: var(--blue);
+}
+
+#center::after,
+.purchase-history::before,
+.settings-header::after,
+.settings-date-format::after,
+#purchase-details-dialog::after,
+#new-expense-dialog::after {
   content: "";
   position: absolute;
-  inset-inline-end: 14px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--paper-grain) repeat;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
-.settings-date-format {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-inline-size: 0;
-}
-
-.settings-date-format legend {
-  padding: 0;
-  margin-bottom: 6px;
-  font:
-    600 14px/1.4 "DM Sans",
-    var(--sans);
-}
-
-.settings-radio-option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  font:
-    400 15px/1.4 "DM Sans",
-    var(--sans);
-}
-
-.settings-radio-option input {
-  margin: 0;
-  accent-color: var(--primary);
-}
-
-.settings-tab:focus-visible,
-.settings-field select:focus-visible,
-.settings-radio-option input:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-#purchase-details-dialog,
-#new-expense-dialog {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 20px;
-  border-radius: 15px;
-  width: min(405px, calc(100% - 24px));
-  box-sizing: border-box;
-  max-height: calc(100dvh - 24px);
-  text-align: left;
-  overflow-y: auto;
-}
-
-.purchase-dialog-form {
+.budget-list {
   display: grid;
-  gap: 12px;
-  min-width: 0;
-}
-
-#new-expense-dialog > .purchase-dialog-form {
-  margin-top: 12px;
-}
-
-#purchase-details-dialog .purchase-dialog-actions {
-  margin-top: 4px;
-}
-
-.purchase-dialog-form label {
-  display: grid;
-  gap: 5px;
-  min-width: 0;
-  font:
-    600 14px/1.4 "DM Sans",
-    var(--sans);
-}
-
-.purchase-dialog-form :is(input, select, textarea) {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  box-sizing: border-box;
-  padding: 8px 10px;
-  border: 1px solid var(--dialog-field-border);
-  border-radius: 7px;
-  background: var(--bg);
-  color: var(--text);
-  font:
-    400 16px/1.4 "DM Sans",
-    var(--sans);
-}
-
-.purchase-dialog-form textarea {
-  resize: vertical;
-}
-
-#expense-submit {
-  background-color: var(--primary);
-}
-
-#purchase-details-dialog::backdrop,
-#new-expense-dialog::backdrop {
-  background-color: rgba(10, 15, 26, 0.6);
-}
-
-.purchase-dialog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.purchase-dialog-header h2 {
-  margin: 0;
-  font:
-    400 32px/1.1 "Instrument Serif",
-    Georgia,
-    serif;
-  letter-spacing: normal;
-}
-
-.purchase-dialog-close {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font: 400 18px/1 var(--sans);
-  cursor: pointer;
-}
-
-.purchase-dialog-close:hover {
-  background: var(--selected);
-}
-
-.purchase-dialog-divider {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 12px 0;
-}
-.receipt-amount {
-  display: grid;
-  gap: 4px;
-  margin: 0 0 4px;
-}
-
-.receipt-amount-label {
-  font:
-    500 14px/1.4 "DM Sans",
-    var(--sans);
-}
-
-.receipt-amount-value {
-  font:
-    400 38px/1.05 "Instrument Serif",
-    Georgia,
-    serif;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.purchase-dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.receipt-primary-btns,
-.receipt-secondary-btns {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font:
-    600 14px/1.3 "DM Sans",
-    var(--sans);
-  cursor: pointer;
-}
-
-.receipt-primary-btns {
-  background-color: var(--primary);
-  color: var(--primary-text);
-}
-
-.receipt-primary-btns:hover {
-  filter: brightness(0.92);
-}
-
-.receipt-secondary-btns {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--dialog-field-border);
-}
-
-.receipt-secondary-btns:hover {
-  background: var(--selected);
-}
-
-.purchase-dialog-close:focus-visible,
-.receipt-primary-btns:focus-visible,
-.receipt-secondary-btns:focus-visible,
-.purchase-dialog-form :is(input, select, textarea):focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.purchase-dialog-form :is(input, select):user-invalid {
-  border-color: var(--dialog-invalid);
-}
-
-.purchase-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 57px;
-  padding: 10px 6px;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  font:
-    400 15px/1.45 "DM Sans",
-    var(--sans);
-  text-align: left;
-  cursor: pointer;
-}
-
-.purchase-row-details {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 3px;
-}
-
-.purchase-row-details > :first-child {
-  font-size: 12px;
-  opacity: 0.8;
-}
-
-.purchase-row-amount {
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.purchase-row:hover {
-  background-color: var(--selected);
-}
-
-.purchase-row:focus-visible,
-.purchase-history-header > button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.purchase-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
   list-style: none;
   padding: 0;
-  margin: 14px 0 0;
-  border-top: 1px solid var(--border);
-}
-
-.purchase-history-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.purchase-history-header h2 {
   margin: 0;
-  font:
-    400 clamp(34px, 5.5vw, 56px)/1 "Instrument Serif",
-    Georgia,
-    serif;
-  letter-spacing: -0.025em;
 }
 
-.purchase-history-header > button {
-  min-height: 44px;
-  padding: 8px 14px;
+.budget-list > li {
+  min-width: 0;
+}
+
+.budget-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  width: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+  padding: 28px;
   border: 0;
-  border-radius: 8px;
-  background: var(--primary);
-  color: var(--primary-text);
-  font:
-    600 14px/1.3 "DM Sans",
-    var(--sans);
+  border-radius: 28px;
+  background: var(--tea);
+  color: var(--ink);
+  font: 900 28px/1.1 var(--heading);
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-.purchase-history-header > button:hover {
-  filter: brightness(0.9);
+.budget-card-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
 }
 
-.purchase-history {
-  box-sizing: border-box;
-  max-width: 900px;
-  margin-inline: auto;
-  padding: 30px clamp(16px, 5vw, 52px) 44px;
-  text-align: left;
-}
-
-.purchase-field-pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-
-.receipt-detail-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
-  margin: 0;
-  font:
-    400 14px/1.45 "DM Sans",
-    var(--sans);
-}
-
-.receipt-detail-label {
-  font-weight: 600;
-}
-
-.receipt-detail-value {
-  text-align: right;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.receipt-amount + .receipt-detail-row {
-  border-top: 1px dashed var(--border);
-  padding-top: 10px;
-}
-
-@media (min-width: 420px) {
-  .purchase-field-pair,
-  .purchase-dialog-form--edit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 600px) {
+  #center {
+    gap: 12px;
+    padding: 14px 20px;
   }
 
-  .purchase-dialog-form--edit > .purchase-field-full,
-  .purchase-dialog-form--edit > .purchase-dialog-actions {
-    grid-column: 1 / -1;
+  #center h1 {
+    gap: 8px;
+  }
+
+  #center h1::before {
+    flex-basis: 60px;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .settings-nav-button {
+    padding-inline: 18px;
+  }
+
+  #active-budget {
+    padding: 28px 20px 36px;
+  }
+
+  .budget-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .budget-card {
+    min-height: 128px;
+    padding: 24px;
+  }
+
+  .budget-summary {
+    padding: 28px 20px 32px;
+  }
+
+  .budget-amount {
+    font-size: 48px;
   }
 }
 
-@media (max-width: 419px) {
-  #purchase-details-dialog,
-  #new-expense-dialog {
-    padding: 16px;
+@media (max-width: 359px) {
+  #center {
+    padding-inline: 14px;
   }
 
-  .purchase-dialog-header h2 {
-    font-size: 28px;
+  #center h1 {
+    font-size: 18px;
+  }
+
+  .settings-open-button {
+    padding-inline: 12px;
+    font-size: 13px;
   }
 }

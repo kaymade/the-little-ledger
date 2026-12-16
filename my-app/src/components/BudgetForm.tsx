@@ -1,6 +1,5 @@
 import { useState, type SubmitEvent } from "react";
 import {
-  rolloverOptions,
   type Budget,
   type BudgetDuration,
   type BudgetFormValues,
@@ -8,6 +7,9 @@ import {
 } from "../data/sampleBudget";
 import { categoryLabels } from "../data/purchaseLabels";
 import { getBudgetEndDate, getMonthlyStart } from "../utils/budgetPeriods";
+import { CategoryOptions } from "./CategoryOptions";
+import { RolloverSelect } from "./RolloverSelect";
+import "./BudgetForm.css";
 
 type BudgetFormProps = {
   initialBudget: Budget | undefined;
@@ -128,11 +130,7 @@ export function BudgetForm({
           onChange={(event) => setDraftCategory(event.currentTarget.value)}
         >
           <option value="">Select a Category</option>
-          {Array.from(categoryLabels, ([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
+          <CategoryOptions />
         </select>
       </label>
       <label>
@@ -201,26 +199,13 @@ export function BudgetForm({
         Repeat Budget
       </label>
 
-      <label>
-        Rollover
-        <select
+      <label className="budget-rollover-field">
+        Budget Rollover
+        <RolloverSelect
           value={draftRolloverMode}
           disabled={!draftRepeat}
-          onChange={(event) => {
-            const value = event.currentTarget.value;
-            const option = rolloverOptions.find(
-              (entry) => entry.value === value,
-            );
-
-            if (option) setDraftRolloverMode(option.value);
-          }}
-        >
-          {rolloverOptions.map((entry) => (
-            <option key={entry.value} value={entry.value}>
-              {entry.label}
-            </option>
-          ))}
-        </select>
+          onChange={setDraftRolloverMode}
+        />
       </label>
       {formError && <p role="alert">{formError}</p>}
       <button type="submit">SAVE</button>

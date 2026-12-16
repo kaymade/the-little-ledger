@@ -21,7 +21,7 @@ export function getBudgetTotals(budget: Budget, purchases: Purchase[]) {
   const budgetBalance =
     Math.round((availableAmount - totalSpending) * 100) / 100;
 
-  return { totalSpending, availableAmount, budgetBalance };
+  return { totalSpending, availableAmount, budgetBalance, budgetPurchases };
 }
 
 function getRolloverAmount(budgetBalance: number, rolloverMode: RolloverMode) {

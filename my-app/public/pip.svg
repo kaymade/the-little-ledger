@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none"><style>.pip-lines{stroke:#3971B8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style><defs><clipPath xmlns="http://www.w3.org/2000/svg" id="pip-cover-clip"><rect x="22" y="14" width="78" height="88" rx="19.36" /></clipPath>
+  <g xmlns="http://www.w3.org/2000/svg" id="pip-cover" class="pip-lines">
+    <rect x="22" y="14" width="78" height="88" rx="19.36" fill="#F6E6A5" />
+    <path d="M22 14h15v88H22Z" fill="#3971B8" stroke="none" clip-path="url(#pip-cover-clip)" />
+    <rect x="22" y="14" width="78" height="88" rx="19.36" fill="none" />
+    <path d="M91 40h7m-7 8h7m-7 8h7" />
+    <circle cx="52" cy="46" r="3.3" fill="#3971B8" stroke="none" />
+    <circle cx="76" cy="46" r="3.3" fill="#3971B8" stroke="none" />
+    <path d="M49 62Q64 80 79 62" fill="none" />
+  </g>
+  <symbol xmlns="http://www.w3.org/2000/svg" id="pip-happy" viewBox="0 0 120 120">
+    <g transform="rotate(-4 60 60)" class="pip-lines">
+      <path d="M43 98v10q0 7 7 7h5q6 0 5-6l-1-11Zm31 0-1 11q-1 6 5 6h5q7 0 6-7l-2-10Z" fill="#FBFCEE" />
+      <path d="M24 57q-12-5-13 2-2 6 11 13Zm75 0q12-5 13 2 2 6-11 13Z" fill="#FBFCEE" />
+      <use href="#pip-cover" />
+    </g>
+  </symbol>
+  </defs><use href="#pip-happy"/></svg>

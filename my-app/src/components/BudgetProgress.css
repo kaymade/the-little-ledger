@@ -1,0 +1,35 @@
+.budget-progress {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  font: 700 15px/1.45 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Keep native meter semantics while drawing the same bar in every browser. */
+.budget-progress meter {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.budget-progress-track {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ivory);
+}
+
+.budget-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+}

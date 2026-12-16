@@ -2,6 +2,9 @@ import type { RefObject, SubmitEvent } from "react";
 import { getPurchaseLabel } from "../data/purchaseLabels";
 import type { Purchase } from "../data/samplePurchases";
 import { formatPurchaseDate } from "../utils/formatPurchaseDate";
+import { formatCurrency } from "../utils/formatCurrency";
+import { CategoryOptions } from "./CategoryOptions";
+import "./PurchaseDialogs.css";
 
 type PurchaseReceiptProps = {
   dialogRef: RefObject<HTMLDialogElement | null>;
@@ -14,6 +17,15 @@ type PurchaseReceiptProps = {
   onDelete: () => void;
   fullDate: boolean;
 };
+
+function ReceiptDetailRow({ label, value }: { label: string; value: string }) {
+  return (
+    <p className="receipt-detail-row">
+      <span className="receipt-detail-label">{label}</span>
+      <span className="receipt-detail-value">{value}</span>
+    </p>
+  );
+}
 
 export function PurchaseReceipt({
   dialogRef,
@@ -51,139 +63,85 @@ export function PurchaseReceipt({
       >
         {selectedPurchase &&
           (edit ? (
-            <label>
-              Amount of Purchase: $
-              <input
-                type="number"
-                name="purchase-amount"
-                defaultValue={selectedPurchase.amount}
-                required
-                min="0.01"
-                step="0.01"
+            <>
+              <label>
+                Amount of Purchase:
+                <input
+                  type="number"
+                  name="purchase-amount"
+                  defaultValue={selectedPurchase.amount}
+                  required
+                  min="0.01"
+                  step="0.01"
+                />
+              </label>
+              <label>
+                Purchase Date:
+                <input
+                  type="date"
+                  name="date"
+                  defaultValue={selectedPurchase.date}
+                  required
+                />
+              </label>
+              <label className="purchase-field-full">
+                Category:
+                <select
+                  name="categories"
+                  id="category-select-edit"
+                  defaultValue={selectedPurchase.category}
+                  required
+                >
+                  <option value="">Please select a category.</option>
+                  <CategoryOptions />
+                </select>
+              </label>
+              <label className="purchase-field-full">
+                Notes:
+                <textarea
+                  name="notes"
+                  defaultValue={selectedPurchase.notes}
+                  rows={3}
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <p className="receipt-amount">
+                <span className="receipt-amount-label">Purchase Amount:</span>
+                <span className="receipt-amount-value">
+                  {formatCurrency(selectedPurchase.amount)}
+                </span>
+              </p>
+              <ReceiptDetailRow
+                label="Date:"
+                value={formatPurchaseDate(selectedPurchase.date, fullDate)}
               />
-            </label>
-          ) : (
-            <p className="receipt-amount">
-              <span className="receipt-amount-label">Purchase Amount:</span>
-              <span className="receipt-amount-value">
-                {new Intl.NumberFormat("en-US", {
-                  style: "currency",
-                  currency: "USD",
-                }).format(selectedPurchase.amount)}
-              </span>
-            </p>
-          ))}
-        {selectedPurchase &&
-          (edit ? (
-            <label>
-              Purchase Date:
-              <input
-                type="date"
-                name="date"
-                defaultValue={selectedPurchase.date}
-                required
+              <ReceiptDetailRow
+                label="Category:"
+                value={getPurchaseLabel(selectedPurchase.category, "")}
               />
-            </label>
-          ) : (
-            <p className="receipt-detail-row">
-              <span className="receipt-detail-label">Date:</span>
-              <span className="receipt-detail-value">
-                {formatPurchaseDate(selectedPurchase.date, fullDate)}
-              </span>
-            </p>
-          ))}
-        {selectedPurchase &&
-          (edit ? (
-            <label className="purchase-field-full">
-              Category:
-              <select
-                name="categories"
-                id="category-select-edit"
-                defaultValue={selectedPurchase.category}
-                required
-              >
-                <option value="">Please select a category.</option>
-                <option value="education-work" id="education-work">
-                  Education & Work
-                </option>
-                <option value="debt-taxes-fees" id="debt-taxes-fees">
-                  Debt, Taxes, & Fees
-                </option>
-                <option value="family-pets" id="family-pets">
-                  Family & Pets
-                </option>
-                <option value="food-and-drink" id="food-and-drink">
-                  Food & Drink
-                </option>
-                <option value="gifts" id="gifts">
-                  Gifts, Celebrations, & Giving
-                </option>
-                <option value="health-wellness" id="health-wellness">
-                  Health & Wellness
-                </option>
-                <option value="housing-utilities" id="housing-utilities">
-                  Housing & Utilities
-                </option>
-                <option value="household-shopping" id="household-shopping">
-                  Household, Personal Care & Shopping
-                </option>
-                <option value="transportation" id="transportation">
-                  Transportation
-                </option>
-                <option value="travel" id="travel">
-                  Travel
-                </option>
-                <option value="entertainment-subs" id="entertainment-subs">
-                  Entertainment & Subscriptions
-                </option>
-                <option value="other" id="other">
-                  Other
-                </option>
-              </select>
-            </label>
-          ) : (
-            <p className="receipt-detail-row">
-              <span className="receipt-detail-label">Category:</span>
-              <span className="receipt-detail-value">
-                {getPurchaseLabel(selectedPurchase.category, "")}
-              </span>
-            </p>
-          ))}
-        {selectedPurchase &&
-          (edit ? (
-            <label className="purchase-field-full">
-              Notes:
-              <textarea
-                name="notes"
-                defaultValue={selectedPurchase.notes}
-                rows={3}
-              />
-            </label>
-          ) : (
-            <p className="receipt-detail-row">
-              <span className="receipt-detail-label">Notes:</span>
-              <span className="receipt-detail-value">
-                {selectedPurchase.notes}
-              </span>
-            </p>
+              <ReceiptDetailRow label="Notes:" value={selectedPurchase.notes} />
+            </>
           ))}
         <div className="purchase-dialog-actions">
           {edit ? (
             <button
               type="submit"
               id="save-edits"
-              className="receipt-primary-btns"
+              className="ledger-button ledger-button--primary receipt-primary-btns"
             >
               SAVE
             </button>
           ) : (
             <button
               onClick={(event) => {
+                // Edit becomes Save during this click, so prevent an accidental submit.
                 event.preventDefault();
                 onEdit();
               }}
               type="button"
-              className="receipt-primary-btns"
+              className="ledger-button ledger-button--primary receipt-primary-btns"
             >
               EDIT
             </button>
@@ -191,7 +149,7 @@ export function PurchaseReceipt({
           <button
             type="button"
             onClick={onDelete}
-            className="receipt-secondary-btns"
+            className="ledger-button ledger-button--secondary receipt-secondary-btns"
           >
             DELETE
           </button>

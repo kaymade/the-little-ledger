@@ -4,18 +4,20 @@ import { NewPurchaseDialog } from "./NewPurchaseDialog";
 import { PurchaseReceipt } from "./PurchaseReceipt";
 import { formatPurchaseDate } from "../utils/formatPurchaseDate";
 import type { Purchase } from "../data/samplePurchases";
-
-let nextId = 2;
+import { formatCurrency } from "../utils/formatCurrency";
+import "./PurchaseHistory.css";
 
 type PurchaseHistoryProps = {
   fullDate: boolean;
   purchaseHistory: Purchase[];
+  visiblePurchases: Purchase[];
   setPurchaseHistory: (nextPurchase: Purchase[]) => void;
 };
 
 export function PurchaseHistory({
   fullDate,
   purchaseHistory,
+  visiblePurchases,
   setPurchaseHistory,
 }: PurchaseHistoryProps) {
   const [selectedValue, setSelectedValue] = useState("");
@@ -28,7 +30,7 @@ export function PurchaseHistory({
   const selectedPurchase = purchaseHistory.find(
     (purchase) => purchase.id === selectedId,
   );
-  const listItems = purchaseHistory.map((purchase) => (
+  const listItems = visiblePurchases.map((purchase) => (
     <li key={purchase.id}>
       <button
         onClick={() => {
@@ -44,10 +46,7 @@ export function PurchaseHistory({
           </span>
         </span>
         <span className="purchase-row-amount">
-          {new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency: "USD",
-          }).format(purchase.amount)}{" "}
+          {formatCurrency(purchase.amount)}{" "}
         </span>
       </button>
     </li>
@@ -67,9 +66,22 @@ export function PurchaseHistory({
       />
       <div className="purchase-history-header">
         <h2>Your Purchase History</h2>
-        <button onClick={handleClick}>ADD EXPENSE</button>
+        <button
+          onClick={handleClick}
+          className="ledger-button ledger-button--primary"
+        >
+          ADD EXPENSE
+        </button>
       </div>
-      <ul className="purchase-list">{listItems}</ul>
+      {visiblePurchases.length === 0 ? (
+        <div className="purchase-empty">
+          <img src="/pip.svg" alt="" className="purchase-empty-pip" />
+          <p>No purchases recorded yet.</p>
+          <p>Add an expense to start tracking spending.</p>
+        </div>
+      ) : (
+        <ul className="purchase-list">{listItems}</ul>
+      )}
       <PurchaseReceipt
         dialogRef={receiptDialogRef}
         selectedPurchase={selectedPurchase}
@@ -121,8 +133,14 @@ export function PurchaseHistory({
       return;
     }
 
+    const nextId =
+      purchaseHistory.reduce(
+        (highestId, purchase) => Math.max(highestId, purchase.id),
+        0,
+      ) + 1;
+
     const newPurchase = {
-      id: nextId++,
+      id: nextId,
       category: formJson.categories,
       amount: Number(formJson.amount),
       subcategory: selectedSubValue,

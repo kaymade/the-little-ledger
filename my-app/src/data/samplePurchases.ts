@@ -1,3 +1,9 @@
+import {
+  getLocalDateString,
+  getMonthlyStart,
+  addDays,
+} from "../utils/budgetPeriods";
+
 export type Purchase = {
   id: number;
   category: string;
@@ -7,13 +13,20 @@ export type Purchase = {
   notes: string;
 };
 
+const today = getLocalDateString(new Date());
+
+const sampleBudgetStart = getMonthlyStart(today, 0, 1);
+
+const previousPurchaseDate =
+  today === sampleBudgetStart ? today : addDays(today, -1);
+
 export const samplePurchases: Purchase[] = [
   {
     id: 0,
     category: "food-and-drink",
     amount: 50,
     subcategory: "groceries",
-    date: "2026-11-10",
+    date: today,
     notes: "",
   },
   {
@@ -21,7 +34,7 @@ export const samplePurchases: Purchase[] = [
     category: "food-and-drink",
     amount: 10,
     subcategory: "coffee-tea",
-    date: "2026-11-09",
+    date: previousPurchaseDate,
     notes: "",
   },
 ];

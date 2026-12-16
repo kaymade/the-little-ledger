@@ -14,7 +14,7 @@ export const categoryLabels = new Map([
   ["other", "Other"],
 ]);
 
-const subcategoryLabels = new Map([
+export const subcategoryLabels = new Map([
   [
     "food-and-drink",
     new Map([

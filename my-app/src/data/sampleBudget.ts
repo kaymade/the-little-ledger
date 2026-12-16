@@ -1,3 +1,9 @@
+import {
+  getLocalDateString,
+  getMonthlyStart,
+  getBudgetEndDate,
+} from "../utils/budgetPeriods";
+
 export type BudgetDuration =
   | "week"
   | "two-weeks"
@@ -34,13 +40,19 @@ export type BudgetFormValues = Omit<
   "id" | "rolloverAmount" | "monthlyAnchorDay"
 >;
 
+const today = getLocalDateString(new Date());
+
+const sampleBudgetStart = getMonthlyStart(today, 0, 1);
+
+const sampleBudgetEnd = getBudgetEndDate(sampleBudgetStart, "month", "");
+
 export const sampleBudget: Budget[] = [
   {
     id: 0,
     category: "food-and-drink",
     amount: 300,
-    startdate: "2026-11-01",
-    enddate: "2026-11-30",
+    startdate: sampleBudgetStart,
+    enddate: sampleBudgetEnd,
     duration: "month",
     repeat: false,
     rolloverMode: "off",
@@ -51,8 +63,8 @@ export const sampleBudget: Budget[] = [
     id: 1,
     category: "transportation",
     amount: 50,
-    startdate: "2026-11-01",
-    enddate: "2026-11-30",
+    startdate: sampleBudgetStart,
+    enddate: sampleBudgetEnd,
     duration: "month",
     repeat: false,
     rolloverMode: "off",
