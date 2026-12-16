@@ -174,34 +174,6 @@
   resize: vertical;
 }
 
-#new-expense-dialog .purchase-category-control {
-  position: relative;
-  isolation: isolate;
-  display: block;
-}
-
-#new-expense-dialog .purchase-category-control::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--tea);
-  border-radius: 28px;
-  pointer-events: none;
-}
-
-#new-expense-dialog label[id$="-sub"] .purchase-category-control::before {
-  background: var(--vanilla);
-}
-
-#new-expense-dialog .purchase-category-control select {
-  height: 56px;
-  padding: 14px 24px;
-  background: transparent;
-  text-align: left;
-  text-align-last: left;
-}
-
 #new-expense-dialog input[type="date"] {
   height: 56px;
   padding: 14px 24px;
@@ -209,7 +181,7 @@
 
 #new-expense-dialog .purchase-field-pair > label:first-child,
 #new-expense-dialog .purchase-dialog-form > label:last-of-type,
-.purchase-dialog-form > label[id$="-sub"],
+.purchase-category-field,
 .purchase-field-full,
 .purchase-dialog-actions {
   grid-column: 1 / -1;

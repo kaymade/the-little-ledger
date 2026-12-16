@@ -1,6 +1,6 @@
 import type { RefObject, SubmitEvent } from "react";
-import { subcategoryLabels } from "../data/purchaseLabels";
-import { CategoryDropdown } from "./CategoryDropdown";
+import { categoryLabels, subcategoryLabels } from "../data/purchaseLabels";
+import { Dropdown } from "./Dropdown";
 import { PipOpenBook } from "./PipOpenBook";
 import { FormError } from "./FormError";
 import { useFormErrors } from "../utils/useFormErrors";
@@ -135,12 +135,21 @@ export function NewPurchaseDialog({
             Category
           </label>
 
-          <CategoryDropdown
+          <Dropdown
+            id="category-select"
+            name="categories"
+            labelId="category-label"
+            options={categoryLabels}
             selectedValue={selectedValue}
-            onCategoryChange={(category) => {
+            onChange={(category) => {
               onCategoryChange(category);
               clearError("category");
             }}
+            placeholder="Select a category"
+            variant="sage"
+            showIcons
+            required
+            field="category"
             invalid={Boolean(errors.category)}
             errorId={errorId("category")}
           />
@@ -149,24 +158,24 @@ export function NewPurchaseDialog({
         </div>
 
         {subcategories && (
-          <label id={`${selectedValue}-sub`}>
-            Subcategory (optional)
-            <span className="purchase-category-control">
-              <select
-                name={`${selectedValue}-sub`}
-                id={`${selectedValue}-select`}
-                value={selectedSubValue}
-                onChange={(event) => onSubcategoryChange(event.target.value)}
-              >
-                <option value="">Select a subcategory</option>
-                {Array.from(subcategories, ([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
+          <div className="purchase-category-field">
+            <label id="subcategory-label" htmlFor="subcategory-select">
+              Subcategory (optional)
+            </label>
+
+            <Dropdown
+              key={selectedValue}
+              id="subcategory-select"
+              name={`${selectedValue}-sub`}
+              labelId="subcategory-label"
+              options={subcategories}
+              selectedValue={selectedSubValue}
+              onChange={onSubcategoryChange}
+              placeholder="Select a subcategory"
+              variant="vanilla"
+              clearable
+            />
+          </div>
         )}
 
         <label>

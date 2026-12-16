@@ -1,24 +1,41 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { categoryLabels } from "../data/purchaseLabels";
 import { CategoryIcon } from "./CategoryIcon";
-import "./CategoryDropdown.css";
+import "./Dropdown.css";
 
-type CategoryDropdownProps = {
+type DropdownProps = {
+  id: string;
+  name: string;
+  labelId: string;
+  options: ReadonlyMap<string, string>;
   selectedValue: string;
-  onCategoryChange: (category: string) => void;
+  onChange: (value: string) => void;
+  placeholder: string;
+  variant?: "sage" | "vanilla";
+  showIcons?: boolean;
+  required?: boolean;
+  clearable?: boolean;
+  field?: string;
   errorId?: string;
   invalid?: boolean;
 };
 
-const categories = Array.from(categoryLabels);
-
-export function CategoryDropdown({
+export function Dropdown({
+  id,
+  name,
+  labelId,
+  options,
   selectedValue,
-  onCategoryChange,
+  onChange,
+  placeholder,
+  variant = "sage",
+  showIcons = false,
+  required = false,
+  clearable = false,
+  field,
   errorId,
   invalid = false,
-}: CategoryDropdownProps) {
+}: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -27,12 +44,18 @@ export function CategoryDropdown({
   const menuRef = useRef<HTMLUListElement>(null);
   const menuId = useId();
 
-  const selectedLabel = categoryLabels.get(selectedValue);
+  const items = Array.from(options);
+
+  if (clearable && !required) {
+    items.unshift(["", "None"]);
+  }
+
+  const selectedLabel = options.get(selectedValue);
 
   function openMenu() {
-    const selectedIndex = categories.findIndex(
-      ([value]) => value === selectedValue,
-    );
+    if (items.length === 0) return;
+
+    const selectedIndex = items.findIndex(([value]) => value === selectedValue);
 
     setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
     setIsOpen(true);
@@ -46,9 +69,9 @@ export function CategoryDropdown({
     }
   }
 
-  function handleSelect(category: string) {
-    if (category !== selectedValue) {
-      onCategoryChange(category);
+  function handleSelect(value: string) {
+    if (value !== selectedValue) {
+      onChange(value);
     }
 
     setIsOpen(false);
@@ -79,8 +102,7 @@ export function CategoryDropdown({
       const direction = event.key === "ArrowDown" ? 1 : -1;
 
       setActiveIndex(
-        (previous) =>
-          (previous + direction + categories.length) % categories.length,
+        (previous) => (previous + direction + items.length) % items.length,
       );
 
       return;
@@ -91,16 +113,23 @@ export function CategoryDropdown({
     if (event.key === "Home") {
       event.preventDefault();
       setActiveIndex(0);
+      return;
     }
 
     if (event.key === "End") {
       event.preventDefault();
-      setActiveIndex(categories.length - 1);
+      setActiveIndex(items.length - 1);
+      return;
     }
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      handleSelect(categories[activeIndex][0]);
+
+      const activeItem = items[activeIndex];
+
+      if (activeItem) {
+        handleSelect(activeItem[0]);
+      }
     }
   }
 
@@ -132,18 +161,18 @@ export function CategoryDropdown({
   }, [isOpen, activeIndex]);
 
   return (
-    <div className="category-dropdown" ref={dropdownRef}>
+    <div className={`dropdown dropdown--${variant}`} ref={dropdownRef}>
       <button
         ref={triggerRef}
-        id="category-select"
+        id={id}
         type="button"
         role="combobox"
-        className="category-dropdown-trigger"
-        aria-labelledby="category-label"
+        className="dropdown-trigger"
+        aria-labelledby={labelId}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        aria-required="true"
-        data-field="category"
+        aria-required={required}
+        data-field={field}
         aria-invalid={invalid}
         aria-describedby={invalid ? errorId : undefined}
         aria-controls={isOpen ? menuId : undefined}
@@ -151,38 +180,45 @@ export function CategoryDropdown({
         onClick={handleToggle}
         onKeyDown={handleKeyDown}
       >
-        {selectedValue && <CategoryIcon category={selectedValue} />}
+        {showIcons && selectedValue && (
+          <CategoryIcon category={selectedValue} />
+        )}
 
-        <span>{selectedLabel ?? "Select a category"}</span>
+        <span className="dropdown-value">{selectedLabel ?? placeholder}</span>
 
-        <span className="category-dropdown-arrow" aria-hidden="true" />
+        <span className="dropdown-arrow" aria-hidden="true" />
       </button>
 
-      <input type="hidden" name="categories" value={selectedValue} />
+      <input type="hidden" name={name} value={selectedValue} />
 
       {isOpen && (
         <ul
           ref={menuRef}
           id={menuId}
           role="listbox"
-          aria-labelledby="category-label"
-          className="category-dropdown-menu"
+          aria-labelledby={labelId}
+          className="dropdown-menu"
         >
-          {categories.map(([value, label], index) => (
+          {items.map(([value, label], index) => (
             <li
               id={`${menuId}-${index}`}
               key={value}
               role="option"
               aria-selected={selectedValue === value}
-              className="category-dropdown-option"
+              className="dropdown-option"
               data-active={activeIndex === index}
               onClick={() => handleSelect(value)}
               onMouseEnter={() => setActiveIndex(index)}
             >
-              <CategoryIcon category={value} />
-              <span>{label}</span>
+              {showIcons && value && <CategoryIcon category={value} />}
 
-              {selectedValue === value && <span aria-hidden="true">✓</span>}
+              <span className="dropdown-option-label">{label}</span>
+
+              {selectedValue === value && (
+                <span className="dropdown-checkmark" aria-hidden="true">
+                  ✓
+                </span>
+              )}
             </li>
           ))}
         </ul>
